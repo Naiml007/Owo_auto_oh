@@ -1,0 +1,11 @@
+services:
+  - type: worker
+    name: discord-bot
+    env: python
+    buildCommand: "pip install -r discord_bot/requirements.txt"
+    startCommand: "python discord_bot/main.py"
+    envVars:
+      - key: DISCORD_TOKEN
+        fromSecret: true
+      - key: OWNER_ID
+        fromSecret: true
